@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Finding your game…</title>
+<script>
+// Misspelled address? (wrong capitals, missing dash, extra bits) → send people to the right game.
+(function () {
+  var GAMES = { 'blockball': 'block-ball', 'flopworks': 'flopworks', 'flopworksmobile': 'flopworks-mobile', 'pvppractice': 'PVP-practice' };
+  var first = (location.pathname.split('/').filter(Boolean)[0] || '');
+  var key = decodeURIComponent(first).toLowerCase().replace(/[^a-z0-9]/g, '');
+  var hit = GAMES[key];
+  if (!hit) {                                   // close enough? (e.g. "blockbal", "flopwork")
+    for (var k in GAMES) if (key && (k.indexOf(key) === 0 || key.indexOf(k) === 0)) { hit = GAMES[k]; break; }
+  }
+  if (hit && hit !== first) { location.replace('/' + hit + '/' + location.search + location.hash); return; }
+  window.__notFound = true;
+})();
+</script>
+<style>
+  body { margin: 0; min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center;
+    background: #0b1119; color: #fff; font-family: 'Trebuchet MS', Arial, sans-serif; }
+  a { color: #ffcf2e; font-weight: 800; }
+</style>
+</head>
+<body>
+  <div><h1>Page not found</h1><p>Looking for a game? <a href="/">See all the games</a></p></div>
+</body>
+</html>
